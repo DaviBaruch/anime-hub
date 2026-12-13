@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120f2b;--panel:#1b1740;--line:#322c63;--tx:#f3efff;--mu:#a59fd0;--a1:#ff8fb1;--a2:#7cc8ff;--ok:#8ef0c0;--g1:#ff8fb133;--g2:#7cc8ff22;--r:16px;--sh:0 10px 30px #0003}
+html[data-theme="claro"]{--bg:#f6f4fb;--panel:#fff;--line:#e2ddf0;--tx:#1d1830;--mu:#6b6486;--a1:#d6336c;--a2:#2f7fd1;--ok:#1f9d63;--g1:#d6336c1a;--g2:#2f7fd11a;--sh:0 10px 26px #2b235010}
+html[data-theme="floresta"]{--bg:#0d1a15;--panel:#14261e;--line:#26402f;--tx:#eaf5ee;--mu:#93b3a1;--a1:#6ee7a8;--a2:#7dd3fc;--ok:#a3e635;--g1:#6ee7a826;--g2:#7dd3fc1f;--sh:0 10px 30px #0004}
+html[data-theme="papel"]{--bg:#f4ece0;--panel:#fbf6ec;--line:#e0d2bd;--tx:#2f2418;--mu:#7a6a55;--a1:#b45309;--a2:#0f766e;--ok:#4d7c0f;--g1:#b453091f;--g2:#0f766e1a;--sh:0 10px 26px #6b4a1a14}
+html[data-theme="neon"]{--bg:#05060f;--panel:#0c1024;--line:#1e2a55;--tx:#e8f0ff;--mu:#8fa3c8;--a1:#00e5ff;--a2:#ff2fd0;--ok:#39ff88;--g1:#00e5ff26;--g2:#ff2fd01f;--sh:0 10px 30px #0006}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 85% -10%,var(--g1),transparent),radial-gradient(800px 500px at -10% 10%,var(--g2),transparent),var(--bg);color:var(--tx);font:15px/1.55 "Zen Maru Gothic",system-ui,sans-serif;min-height:100vh;transition:background .25s,color .25s}
+h1,h2,.serif{font-family:"Shippori Mincho B1",Georgia,serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 70px}
+header{position:sticky;top:0;z-index:20;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:16px 0 14px;margin-bottom:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(26px,4.4vw,40px);font-weight:800;letter-spacing:.01em;line-height:1.1}
+.sub{color:var(--mu);font-size:14px}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;transition:.15s;box-shadow:var(--sh);color:var(--tx);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--a1);transform:translateY(-1px)}
+.btn.pri{background:var(--a1);color:#1a0d14;border-color:var(--a1);font-weight:700}
+html[data-theme="claro"] .btn.pri,html[data-theme="papel"] .btn.pri{color:#fff}
+.btn.ghost{background:transparent;box-shadow:none}
+.sel{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.hero{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--sh)}
+.ring{position:relative;width:190px;height:190px;margin:auto}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 42px "Shippori Mincho B1",serif}
+.ring b small{font:400 12px "Zen Maru Gothic";color:var(--mu);letter-spacing:.02em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 18px}
+.kpi{border-left:3px solid var(--a1);padding-left:12px}
+.kpi:nth-child(even){border-color:var(--a2)}
+.kpi b{display:block;font:800 26px "Shippori Mincho B1",serif;line-height:1.2}
+.kpi span{color:var(--mu);font-size:12.5px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.tools input{flex:1;min-width:190px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--mu);transition:.15s}
+.chip:hover{border-color:var(--a1);color:var(--tx)}
+.chip.on{background:var(--a1);border-color:var(--a1);color:#1a0d14;font-weight:700}
+html[data-theme="claro"] .chip.on,html[data-theme="papel"] .chip.on{color:#fff}
+.cols{display:grid;grid-template-columns:1fr 310px;gap:22px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.2,.9,.3,1),border-color .22s ease,box-shadow .22s ease;box-shadow:var(--sh);animation:cardIn .38s ease both}
+.card:hover,.card:focus-within{transform:translateY(-6px) scale(1.012);border-color:var(--a1);box-shadow:0 20px 46px #00000066,0 0 0 3px color-mix(in srgb,var(--a1) 24%,transparent)}
+.card:hover .cover img,.card:focus-within .cover img{transform:scale(1.06)}
+.cover img{transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.card:hover .cover,.card:focus-within .cover{filter:saturate(1.12) brightness(1.06)}
+.cover{height:104px;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px;cursor:pointer;position:relative}
+.cover .ini{font:800 52px/1 "Shippori Mincho B1",serif;opacity:.92;color:#fff;text-shadow:0 2px 12px #0006}
+.badge{font-size:11.5px;background:#0007;color:#fff;border-radius:999px;padding:2px 10px;backdrop-filter:blur(4px);position:relative;z-index:2}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:0}
+.cover.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000b);z-index:1}
+.cover.has-img .ini{display:none}
+.sinopse{margin:16px 0 0;font-size:16px;line-height:1.7;color:var(--tx)}
+.sinopse p{margin:0 0 11px}
+.sinopse p:last-child{margin-bottom:0}
+.ficha{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.ficha td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ficha td:first-child{color:var(--mu);width:44%}
+.ficha tr:last-child td{border-bottom:0}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.body h3{font:600 15.5px/1.3 "Shippori Mincho B1",serif;cursor:pointer}
+.body h3:hover{color:var(--a1)}
+.meta{color:var(--mu);font-size:12.5px}
+.ticks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;height:13px;width:100%;margin:1px 0}
+.ticks i{background:var(--line);border-radius:2px;cursor:pointer;min-width:0;transition:background .12s,transform .12s}
+.ticks i.f{background:var(--a1)}
+.ticks i.s{box-shadow:-3px 0 0 0 var(--panel)}
+.ticks i:hover{background:var(--a2);transform:scaleY(1.3)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:transparent;transition:.15s}
+.step button:hover{border-color:var(--a1);background:var(--a1);color:#1a0d14}
+.done{color:var(--ok);font-size:12.5px;background:transparent;border:1px solid var(--ok);border-radius:999px;padding:3px 10px}
+aside .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+aside h2{font-size:17px;margin-bottom:10px}
+.q{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.q[draggable]{cursor:grab;border-radius:8px;padding:6px 6px;transition:background .15s,transform .15s,box-shadow .15s}
+.q[draggable]:hover{background:color-mix(in srgb,var(--a1) 10%,transparent)}
+.q.arrastando{opacity:.45;cursor:grabbing;transform:scale(.98)}
+.q.alvo{background:color-mix(in srgb,var(--a1) 20%,transparent);box-shadow:inset 0 2px 0 var(--a1)}
+.q .qh{color:var(--mu);font-size:12px;letter-spacing:-1px;flex:0 0 auto;user-select:none}
+.q .qt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q:last-child{border-bottom:0}
+.q span:last-child{color:var(--mu);white-space:nowrap}
+.big{font-size:15px;margin-bottom:8px}.big b{font:800 26px "Shippori Mincho B1",Georgia,serif}
+#ativ small{color:var(--mu);font-size:11px}
+#ativ h3{font:600 14px "Shippori Mincho B1",Georgia,serif;margin:12px 0 4px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0;color:var(--mu)}
+.bar i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+a.btn{text-decoration:none;display:inline-block}
+.atv{margin:16px 0 4px}.atv h3{font:600 15px "Shippori Mincho B1",Georgia,serif;margin:0 0 8px}
+.atv-i{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 13px;margin:0 6px 6px 0;font-size:14px}
+.atv-i b{color:var(--a1)}.atv-i em{font-style:normal;color:var(--a2)}.atv-i small{color:var(--mu);font-size:11px}
+.atv details{margin-top:2px;font-size:13px;color:var(--mu)}.atv summary{cursor:pointer}
+.atv .al{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.lks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.lks a{font-size:13px;text-decoration:none;color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:4px 12px;transition:.15s}
+.lks a:hover{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:26px;padding:0;width:min(1080px,95vw);max-height:93vh;overflow:auto;box-shadow:0 40px 100px #000c;animation:dlgIn .34s cubic-bezier(.2,.9,.3,1);position:fixed;inset:0;margin:auto;scrollbar-width:thin}
+dialog::backdrop{background:#000c;backdrop-filter:blur(14px) saturate(.75);animation:bdIn .3s ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bdIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mhero{position:relative;min-height:390px;display:flex;align-items:flex-end;overflow:hidden;border-radius:26px 26px 0 0;background:var(--bg)}
+.mhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.03)}
+.mhero .sem{position:absolute;inset:0;display:grid;place-items:center;font:800 150px/1 "Shippori Mincho B1",serif;color:#fff;opacity:.85}
+.mhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 0%,#0000 28%,color-mix(in srgb,var(--panel) 52%,transparent) 60%,var(--panel) 100%);pointer-events:none}
+.mhero .mx{position:absolute;top:16px;right:16px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff33;background:#0009;color:#fff;font-size:19px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(6px);transition:.18s}
+.mhero .mx:hover{background:#000c;border-color:#fff6;transform:rotate(90deg)}
+.mhero .mcontent{position:relative;z-index:3;padding:0 40px 26px;width:100%}
+.mhero .eyebrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:13px;color:#fff;opacity:.94;margin-bottom:10px;text-shadow:0 1px 8px #000a}
+.mhero .eyebrow .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55}
+.mhero h2{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin-bottom:12px;color:#fff;text-shadow:0 3px 24px #000b;letter-spacing:-.01em}
+.mhero .gtags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.mhero .gtag{font-size:12px;padding:4px 11px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff2e;color:#fff;backdrop-filter:blur(4px)}
+.mhero .mprog{display:flex;align-items:center;gap:12px;max-width:520px}
+.mhero .mprog .track{flex:1;height:7px;border-radius:999px;background:#ffffff2b;overflow:hidden}
+.mhero .mprog .track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
+.mhero .mprog b{font:700 14px "Zen Maru Gothic";color:#fff;white-space:nowrap}
+.mbody{padding:26px 40px 34px}
+.mcols{display:grid;grid-template-columns:1fr 336px;gap:34px;align-items:start}
+.lead{font-size:17px;line-height:1.78;color:var(--tx);margin-bottom:24px}
+.lead p{margin:0 0 12px}
+.lead p:last-child{margin-bottom:0}
+.lead p:first-child::first-letter{font:800 46px/1 "Shippori Mincho B1",serif;float:left;margin:5px 10px 0 0;color:var(--a1)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px}
+.mcell{background:color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid var(--line);border-radius:14px;padding:11px 13px;transition:border-color .15s}
+.mcell:hover{border-color:color-mix(in srgb,var(--a1) 55%,var(--line))}
+.mcell span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
+.mcell b{font:600 15px "Zen Maru Gothic";color:var(--tx)}
+.mside{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mside h3{font:600 15px "Shippori Mincho B1",serif;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.mside h3::before{content:"";width:3px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--a1),var(--a2))}
+dialog h2{font-size:34px;margin-bottom:6px;line-height:1.15}
+dialog .sub{font-size:16px}
+dialog label{display:block;margin:14px 0 6px;color:var(--mu);font-size:13px}
+dialog input,dialog select,dialog textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;transition:border-color .15s,box-shadow .15s}
+dialog input:focus,dialog select:focus,dialog textarea:focus{outline:0;border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 20%,transparent)}
+dialog textarea{min-height:62px;resize:vertical}
+@media(max-width:860px){.mcols{grid-template-columns:1fr;gap:22px}.mbody{padding:22px 22px 28px}.mhero{min-height:300px}.mhero .mcontent{padding:0 22px 20px}.mhero h2{font-size:30px}}
+@media(max-width:560px){.mhero{min-height:240px}.lead{font-size:16px}.lead p:first-child::first-letter{font-size:38px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty{color:var(--mu);padding:34px;text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+footer{color:var(--mu);font-size:12.5px;text-align:center;padding:26px 0 0;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Anime Hub</h1><p class="sub" id="sub"></p></div>
+  <div class="acts">
+    <select class="sel" id="tema" aria-label="Tema">
+      <option value="noite">Tema: Noite</option>
+      <option value="claro">Tema: Claro</option>
+      <option value="floresta">Tema: Floresta</option>
+      <option value="papel">Tema: Papel</option>
+      <option value="neon">Tema: Neon</option>
+    </select>
+    <button class="btn pri" id="novo">+ Novo anime</button>
+    <a class="btn ghost" id="obs" href="#">Abrir no Obsidian</a>
+    <button class="btn ghost" id="rst">Descartar</button>
+    <button class="btn ghost" id="exp" hidden>Exportar progresso</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="ring" id="ring"></div>
+  <div class="kpis" id="kpis"></div>
+</section>
+<div class="tools">
+  <input id="q" type="search" placeholder="Buscar anime, estúdio ou gênero" aria-label="Buscar">
+  <select id="ord" aria-label="Ordenar">
+    <option value="fila">Ordem da maratona</option><option value="t">Título</option>
+    <option value="y">Ano (novo primeiro)</option><option value="m">Tempo (maior primeiro)</option>
+    <option value="p">Progresso</option>
+  </select>
+</div>
+<div class="chips" id="chips"></div>
+<div class="cols">
+  <main><div class="grid" id="grid"></div></main>
+  <aside>
+    <div class="box"><h2>Fila de maratona</h2><div id="queue"></div></div>
+    <div class="box"><h2>Obras por ano</h2><div id="years"></div></div>
+    <div class="box" id="abox" hidden><h2>Atividade</h2><div id="ativ"></div></div>
+    <div class="box" id="rbox" hidden><h2>Concluídos recentemente</h2><div id="rec"></div></div>
+    <div class="box" id="gbox" hidden><h2>Gêneros</h2><div id="gen"></div></div>
+  </aside>
+</div>
+<footer>Anime Hub · dados lidos de <code>data/animes.js</code>, gerado do vault</footer>
+</div>
+<dialog id="dlg"></dialog>
+<dialog id="ndlg"></dialog>
+<script src="data/animes.js"></script>
+<script>
+const ST={concluido:'Concluído',proximo:'Próximo',fila:'Na fila',em_avaliacao:'Em avaliação',quero_assistir:'Quero assistir',continuacao_pendente:'Continuação pendente',a_confirmar:'A confirmar',assistindo:'Assistindo',pausado:'Pausado'};
+const RANK={assistindo:0,continuacao_pendente:1,proximo:2,fila:3,em_avaliacao:4,quero_assistir:5,a_confirmar:6,pausado:7,concluido:8};
+const KEY='animehub.v1',TKEY='animehub.tema',$=s=>document.querySelector(s);
+let ov={};try{ov=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ov))}catch(e){}};
+const base=(window.ANIMES||[]).map(a=>Array.isArray(a)?{f:a[0],t:a[1],y:a[2],s:a[3],e:a[4],m:a[5],a:a[6],g:[],st:'',n:null,tp:[],di:null,dc:null}:a);
+const HIST=(window.HISTORICO||[]).slice();
+const OKEY='animehub.ordem';
+try{
+  const local=JSON.parse(localStorage.getItem(OKEY)||'[]');
+  if(Array.isArray(local)&&local.length){
+    local.forEach((f,i)=>{const a=base.find(b=>b.f===f);if(a)a.o=i+1});
+  }
+}catch(e){}
+let filtro='todos';
+const agora=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const M=a=>({...a,...(ov[a.f]||{})});
+const hm=m=>Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0');
+const dias=m=>(m/1440).toFixed(1).replace('.',',')+' dias';
+function calc(x){const f=Math.max(0,x.m-x.e*24),w=x.a==null?0:x.a*24+(x.s==='concluido'?f:0);
+  return{w,r:Math.max(0,x.m-w),p:x.a==null?null:x.e?Math.round(x.a/x.e*100):(x.s==='concluido'?100:0)}}
+function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
+function setA(f,n){const a=base.find(b=>b.f===f),x=M(a);n=Math.max(0,Math.min(x.e,n));
+  const o={...(ov[f]||{}),a:n,t:hoje(),ts:agora()};
+  if(n>0&&['fila','proximo','quero_assistir','em_avaliacao'].includes(x.s))o.s='assistindo';
+  ov[f]=o;save();render();push(f)}
+function setS(f,s){ov[f]={...(ov[f]||{}),s,t:hoje()};save();render();push(f)}
+let live=false,msg='',fila=Promise.resolve();
+function alt(f,x){const o=ov[f]||{},r={pasta:f,episodios_assistidos:x.a,status:x.s,nota_pessoal:x.n};if('di' in o)r.data_inicio=o.di;if('dc' in o)r.data_conclusao=o.dc;if(o.t)r.data_alteracao=o.t;if(o.ts)r.momento=o.ts;return r}
+function push(f){if(!live)return;fila=fila.then(async()=>{const a=base.find(b=>b.f===f),x=M(a);
+  try{const r=await fetch('/api/salvar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alteracoes:[alt(f,x)]})});
+  if(!r.ok)throw 0;const j=await r.json(),rr=(j.resultados||[])[0]||{};Object.assign(a,{a:x.a,s:x.s,n:x.n,di:rr.di??null,dc:rr.dc??null});if(rr.ev)HIST.push(rr.ev);delete ov[f];save();msg=''}
+  catch(e){msg='Não consegui gravar no vault. A alteração ficou só no navegador; confira se o servir.py continua rodando.'}render()})}
+function ligarArrasto(){
+  const caixa=$('#queue');if(!caixa)return;
+  let de=null;
+  caixa.querySelectorAll('.q[draggable]').forEach(el=>{
+    el.ondragstart=e=>{de=el;el.classList.add('arrastando');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',el.dataset.f)}catch(_){}};
+    el.ondragend=()=>{el.classList.remove('arrastando');caixa.querySelectorAll('.alvo').forEach(n=>n.classList.remove('alvo'));de=null};
+    el.ondragover=e=>{if(!de||de===el)return;e.preventDefault();e.dataTransfer.dropEffect='move';caixa.querySelectorAll('.alvo').forEach(n=>n.classList.remove('alvo'));el.classList.add('alvo')};
+    el.ondragleave=()=>el.classList.remove('alvo');
+    el.ondrop=async e=>{
+      e.preventDefault();el.classList.remove('alvo');
+      if(!de||de===el)return;
+      const itens=[...caixa.querySelectorAll('.q[draggable]')];
+      const origem=itens.indexOf(de),destino=itens.indexOf(el);
+      if(origem<0||destino<0)return;
+      const pastas=itens.map(n=>n.dataset.f);
+      pastas.splice(destino,0,pastas.splice(origem,1)[0]);
+      pastas.forEach((f,i)=>{const a=base.find(b=>b.f===f);if(a)a.o=i+1});
+      try{localStorage.setItem(OKEY,JSON.stringify(pastas))}catch(_){}
+      render();
+      if(!live){msg='Ordem salva neste navegador. Abra pelo Abrir_Anime_Hub.bat para gravar no vault.';render();return}
+      try{
+        const r=await fetch('/api/ordem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pastas})});
+        if(!r.ok)throw 0;
+        try{localStorage.removeItem(OKEY)}catch(_){}
+        msg='';
+      }catch(_){msg='Não consegui gravar a ordem no vault. Ela ficou só no navegador.'}
+      render();
+    };
+  });
+}
+function ativ(){const box=$('#abox');if(!window.HISTORICO){box.hidden=true;return}
+  const dias={};HIST.forEach(e=>{const d=e.ts.slice(0,10);dias[d]=dias[d]||{};dias[d][e.f]=(dias[d][e.f]||0)+(e.d||0)});
+  const tot=d=>Object.values(dias[d]||{}).reduce((s,v)=>s+Math.max(0,v),0),p2=n=>String(n).padStart(2,'0'),lista=[],t0=new Date();
+  for(let i=6;i>=0;i--){const x=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-i),d=x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate());lista.push([d,tot(d)])}
+  const mx=Math.max(1,...lista.map(l=>l[1])),hojeN=lista[6][1],sem=lista.reduce((s,l)=>s+l[1],0),eh=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let out=`<p class="big"><b>${hojeN}</b> episódio${hojeN===1?'':'s'} hoje · ${sem} nos últimos 7 dias</p>`;
+  out+=lista.map(([d,n])=>`<div class="bar"><span style="width:44px">${d.slice(8)}/${d.slice(5,7)}</span><i style="width:${Math.round(n/mx*120)}px"></i>${n}</div>`).join('');
+  const rec=HIST.slice().sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,8);
+  out+=rec.length?'<h3>Últimas atualizações</h3>'+rec.map(e=>`<div class="q"><span>${eh(e.t)}<br><small>${e.ts.slice(8,10)}/${e.ts.slice(5,7)} às ${e.ts.slice(11,16)}</small></span><span>${e.de==null?'definido: '+e.para:(e.d>0?'+':'')+e.d+' ('+e.de+'→'+e.para+')'}</span></div>`).join(''):'<p class="sub">Nenhuma atualização registrada ainda. Os episódios marcados no modo ao vivo aparecem aqui com dia e hora.</p>';
+  $('#ativ').innerHTML=out;box.hidden=false}
+function render(){
+  ativ();
+  const all=base.map(M);let eps=0,ass=0,w=0,r=0,tot=0,n=0;
+  all.forEach(x=>{const c=calc(x);eps+=x.e;tot+=x.m;w+=c.w;r+=c.r;if(x.a!=null)ass+=x.a;if(x.s==='concluido')n++});
+  const pct=eps?Math.round(ass/eps*100):0,C=2*Math.PI*80;
+  $('#ring').innerHTML=`<svg width="190" height="190"><defs><linearGradient id="g"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><circle cx="95" cy="95" r="80" fill="none" style="stroke:var(--line)" stroke-width="14"/><circle cx="95" cy="95" r="80" fill="none" style="stroke:url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><b>${pct}%<small>dos episódios</small></b>`;
+  $('#kpis').innerHTML=[[all.length,'obras na biblioteca'],[n,'concluídas'],[ass+' / '+eps,'episódios vistos'],[hm(w),'tempo assistido ('+dias(w)+')'],[hm(r),'falta assistir ('+dias(r)+')'],[hm(tot),'biblioteca inteira']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  $('#sub').textContent=msg||(live?'Ao vivo: cada alteração é gravada no vault na hora':Object.keys(ov).length?Object.keys(ov).length+' obra(s) com alterações ainda não exportadas':'Tudo sincronizado com o vault');
+  $('#exp').hidden=live||!Object.keys(ov).length;
+  const cnt={};all.forEach(x=>cnt[x.s]=(cnt[x.s]||0)+1);
+  $('#chips').innerHTML=['todos',...Object.keys(RANK).filter(k=>cnt[k])].map(k=>`<button class="chip ${filtro===k?'on':''}" data-k="${k}">${k==='todos'?'Todos':ST[k]} ${k==='todos'?all.length:cnt[k]}</button>`).join('');
+  const q=$('#q').value.toLowerCase(),o=$('#ord').value;
+  let lst=all.filter(x=>(filtro==='todos'||x.s===filtro)&&(x.t+' '+x.st+' '+x.g.join(' ')).toLowerCase().includes(q));
+  const P=x=>calc(x).p??-1;
+  lst.sort({fila:(a,b)=>RANK[a.s]-RANK[b.s],t:(a,b)=>a.t.localeCompare(b.t),y:(a,b)=>b.y-a.y,m:(a,b)=>b.m-a.m,p:(a,b)=>P(b)-P(a)}[o]);
+  $('#grid').innerHTML=lst.length?lst.map((x,i)=>card(x,i)).join(''):'<div class="empty">Nenhum anime com esses filtros. Limpe a busca ou escolha outro status.</div>';
+  const fl=all.filter(x=>['assistindo','proximo','fila','em_avaliacao'].includes(x.s)).sort((a,b)=>(a.o||0)-(b.o||0)||RANK[a.s]-RANK[b.s]);
+  $('#queue').innerHTML=fl.length?fl.map((x,i)=>`<div class="q" draggable="true" data-f="${x.f}" data-i="${i}"><span class="qh">⠿</span><span class="qt">${x.t}</span><span>${hm(calc(x).r)}</span></div>`).join(''):'<p class="sub">Fila vazia.</p>';
+  ligarArrasto();
+  const ys={};all.forEach(x=>ys[x.y]=(ys[x.y]||0)+1);const mx=Math.max(...Object.values(ys));
+  $('#years').innerHTML=Object.keys(ys).sort().map(y=>`<div class="bar"><span style="width:34px">${y}</span><i style="width:${ys[y]/mx*150}px"></i>${ys[y]}</div>`).join('');
+  const rec=all.filter(x=>x.dc).sort((a,b)=>b.dc.localeCompare(a.dc)).slice(0,6);
+  $('#rbox').hidden=!rec.length;$('#rec').innerHTML=rec.map(x=>`<div class="q"><span>${x.t}</span><span>${x.dc}</span></div>`).join('');
+  const gs={};all.forEach(x=>x.g.forEach(g=>gs[g]=(gs[g]||0)+1));const gk=Object.keys(gs).sort((a,b)=>gs[b]-gs[a]).slice(0,8);
+  $('#gbox').hidden=!gk.length;$('#gen').innerHTML=gk.map(g=>`<div class="bar"><span style="width:90px">${g}</span><i style="width:${gs[g]/gs[gk[0]]*90}px"></i>${gs[g]}</div>`).join('')}
+function card(x,i){const c=calc(x),h=hue(x.t),ini=x.t.replace(/^(The|A) /,'')[0],e=x.e;
+  const ts=new Set();let cum=0;(x.tp||[]).forEach((n,k)=>{if(k>0)ts.add(cum);cum+=n});
+  const ticks=e?Array.from({length:e},(_,i)=>`<i class="${x.a!=null&&i<x.a?'f':''}${ts.has(i)?' s':''}" data-t="${x.f}|${i+1}" title="Episódio ${i+1}"></i>`).join(''):'';
+  return`<article class="card" style="animation-delay:${Math.min(i*22,260)}ms"><div class="cover${x.img?' has-img':''}" data-o="${x.f}" style="background:linear-gradient(135deg,hsl(${h} 70% 38%),hsl(${(h+60)%360} 65% 22%))">${x.img?`<img src="${x.img}" alt="Capa de ${x.t}" loading="lazy">`:''}<span class="ini">${ini}</span><span class="badge">${ST[x.s]}</span></div>
+  <div class="body"><h3 data-o="${x.f}">${x.t}</h3><div class="meta">${x.y}${x.st?' · '+x.st:''} · ${e?e+' eps':'filme'} · ${hm(x.m)}${x.dc?' · concluído em '+x.dc:x.di?' · iniciado em '+x.di:''}</div>
+  ${e?`<div class="ticks">${ticks}</div>`:''}
+  <div class="row"><div class="step"><button data-d="${x.f}|-1" aria-label="Menos um episódio">−</button><span>${x.a==null?'?':x.a}/${e}</span><button data-d="${x.f}|1" aria-label="Mais um episódio">+</button></div>
+  ${x.s!=='concluido'&&x.a!=null&&x.a>=e&&e?`<button class="done" data-c="${x.f}">Marcar concluído</button>`:`<span class="meta">${c.p==null?'a confirmar':c.p+'%'}</span>`}</div></div></article>`}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const obsUri=(f,n)=>{const V=window.VAULT||{nome:'',base:''};
+  const p=f==null?(V.base?V.base+'/':'')+'00_Dashboard_Animes':(V.base?V.base+'/Biblioteca/'+f+'/':'')+f+'_'+n;
+  return 'obsidian://open?vault='+encodeURIComponent(V.nome)+'&file='+encodeURIComponent(p)};
+const obsLinks=f=>[['Visao_Geral','Visão geral'],['Temporadas','Temporadas'],['Personagens','Personagens'],['Experiencia','Minha experiência']].map(([n,r])=>`<a href="${obsUri(f,n)}">${r} ↗</a>`).join('');
+const DIAS_PT=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+function atividadeObra(f){
+  if(!window.HISTORICO)return '';
+  const ev=HIST.filter(e=>e.f===f).sort((a,b)=>a.ts.localeCompare(b.ts));
+  if(!ev.length)return '<div class="atv"><h3>Atividade recente</h3><p class="sub">Nenhuma atualização de episódios registrada para esta obra ainda.</p></div>';
+  const dias={};ev.forEach(e=>{const d=e.ts.slice(0,10);dias[d]=(dias[d]||0)+(e.d||0)});
+  const h0=hoje(),dm=d=>d.slice(8)+'/'+d.slice(5,7);
+  const chips=Object.keys(dias).sort().filter(d=>dias[d]!==0).slice(-7).map(d=>{const[y,m,dd]=d.split('-').map(Number),n=dias[d];
+    return `<span class="atv-i"><b>${n>0?'+':''}${n}</b> ${DIAS_PT[new Date(y,m-1,dd).getDay()]}${d===h0?' <em>(hoje)</em>':''} <small>${dm(d)}</small></span>`}).join('');
+  const lista=ev.slice().reverse().slice(0,12).map(e=>`<div class="al"><span>${dm(e.ts.slice(0,10))} às ${e.ts.slice(11,16)}</span><span>${e.de==null?'definido: '+e.para:e.de+' → '+e.para+' ('+(e.d>0?'+':'')+e.d+')'}</span></div>`).join('');
+  return `<div class="atv"><h3>Atividade recente</h3>${chips||'<p class="sub">Sem episódios marcados recentemente.</p>'}<details><summary>Ver atualizações com hora</summary>${lista}</details></div>`}
+function open(f){const x=M(base.find(b=>b.f===f)),d=$('#dlg');
+  const sin=(x.sn||'').split(/\n{2,}/).filter(Boolean).map(p=>`<p>${p}</p>`).join('');
+  const ficha=[['Ano',x.y||'—'],['Estúdio',x.st||'—'],
+    ['Temporadas',x.tp&&x.tp.length?x.tp.length:'—'],['Episódios',x.e||'filme'],
+    ['Duração',x.du?x.du+' min':'—'],['Tempo total',hm(x.m)],['Continuação',x.co||'—']]
+    .map(([k,v])=>`<div class="mcell"><span>${k}</span><b>${v}</b></div>`).join('');
+  const pct=x.e?Math.round((x.a||0)/x.e*100):0;
+  const eyebrow=[x.y,x.e?x.e+' episódios':'filme',hm(x.m),x.st].filter(Boolean)
+    .map((v,i)=>i?`<span class="dot"></span><span>${v}</span>`:`<span>${v}</span>`).join('');
+  d.innerHTML=`<div class="mhero">${x.img?`<img src="${x.img}" alt="Capa de ${x.t}">`:`<div class="sem" style="background:linear-gradient(135deg,hsl(${hue(x.t)} 70% 38%),hsl(${(hue(x.t)+60)%360} 65% 22%))">${x.t.replace(/^(The|A) /,'')[0]}</div>`}
+  <button class="mx" id="d0" aria-label="Fechar">✕</button>
+  <div class="mcontent"><div class="eyebrow">${eyebrow}</div>
+  <h2 class="serif">${x.t}</h2>
+  ${x.g.length?`<div class="gtags">${x.g.map(g=>`<span class="gtag">${g}</span>`).join('')}</div>`:''}
+  <div class="mprog"><div class="track"><i style="width:${pct}%"></i></div><b>${x.a??0}/${x.e||1} · ${pct}%</b></div></div></div>
+  <div class="mbody"><div class="mcols"><div>
+  ${sin?`<div class="lead">${sin}</div>`:''}
+  <div class="mgrid">${ficha}</div>
+  <div class="lks" title="Abre a nota no Obsidian">${obsLinks(f)}</div>
+  ${atividadeObra(f)}
+  </div><aside class="mside"><h3>Meu progresso</h3>
+  <label>Episódios assistidos (${x.e} no total)</label><input id="d1" type="number" min="0" max="${x.e}" value="${x.a??''}">
+  <label>Minha nota (0 a 10)</label><input id="d3" type="number" min="0" max="10" step="0.5" value="${x.n??''}">
+  <label>Status</label><select id="d2">${Object.keys(ST).map(k=>`<option value="${k}" ${k===x.s?'selected':''}>${ST[k]}</option>`).join('')}</select>
+  <label>Data de início (automática)</label><input id="d4" type="date" value="${x.di||''}">
+  <label>Data de conclusão (automática)</label><input id="d5" type="date" value="${x.dc||''}">
+  <div class="row" style="margin-top:18px"><button class="btn" id="d0b">Cancelar</button><button class="btn pri" id="ds">Salvar</button></div>
+  </aside></div></div>`;
+  d.showModal();$('#d0').onclick=()=>d.close();$('#d0b').onclick=()=>d.close();
+  $('#ds').onclick=()=>{const v=$('#d1').value,nt=$('#d3').value;const o={...(ov[f]||{}),a:v===''?null:Math.min(x.e,+v),s:$('#d2').value,n:nt===''?null:+nt,t:hoje(),ts:agora()},d4=$('#d4').value||null,d5=$('#d5').value||null;if(d4!==(x.di||null))o.di=d4;if(d5!==(x.dc||null))o.dc=d5;ov[f]=o;save();d.close();render();push(f)}}
+function openNovo(){const d=$('#ndlg');
+  d.innerHTML=`<h2 class="serif">Novo anime</h2><p class="sub">Cria as quatro notas no vault e atualiza o dashboard.</p>
+  <div class="two"><div><label>Pasta (PascalCase_Com_Underscore)</label><input id="n0" placeholder="Frieren"></div>
+  <div><label>Ano</label><input id="n3" type="number" min="1950" max="2100" value="${new Date().getFullYear()}"></div></div>
+  <label>Título</label><input id="n1" placeholder="Frieren: Beyond Journey's End">
+  <label>Título original (opcional)</label><input id="n2" placeholder="Sousou no Frieren">
+  <div class="two"><div><label>Estúdio</label><input id="n4" placeholder="Madhouse"></div>
+  <div><label>Status</label><select id="n5">${Object.keys(ST).map(k=>`<option value="${k}" ${k==='quero_assistir'?'selected':''}>${ST[k]}</option>`).join('')}</select></div></div>
+  <label>Gêneros separados por vírgula</label><input id="n6" placeholder="Fantasia, Aventura, Drama">
+  <label>Temporadas como EPISÓDIOS:ANO, separadas por vírgula</label><input id="n7" placeholder="28:2023">
+  <label>Continuação</label><select id="n8">
+    <option value="sem_confirmacao">Sem confirmação</option><option value="confirmada">Temporada confirmada</option>
+    <option value="anunciada">Temporada anunciada</option><option value="em_producao">Em produção</option>
+    <option value="concluida">Obra concluída</option></select>
+  <label>Sinopse (opcional)</label><textarea id="n9" placeholder="Deixe vazio para preencher depois"></textarea>
+  <label>Personagens, um por linha como Nome|Papel (opcional)</label><textarea id="n10" placeholder="Frieren|Protagonista"></textarea>
+  <div class="row" style="margin-top:18px"><button class="btn" id="n11">Cancelar</button><button class="btn pri" id="n12">Criar</button></div>`;
+  d.showModal();$('#n11').onclick=()=>d.close();
+  $('#n12').onclick=async()=>{
+    const dados={pasta:$('#n0').value.trim(),titulo:$('#n1').value.trim(),original:$('#n2').value.trim(),
+      ano:+$('#n3').value,estudio:$('#n4').value.trim(),status:$('#n5').value,generos:$('#n6').value.trim(),
+      temporadas:$('#n7').value.split(',').map(s=>s.trim()).filter(Boolean).map(s=>{const[a,b]=s.split(':');return[+a,+b]}),
+      continuacao:$('#n8').value,sinopse:$('#n9').value.trim(),
+      personagens:$('#n10').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+    if(!dados.pasta||!dados.titulo){alert('Pasta e título são obrigatórios.');return}
+    $('#n12').disabled=true;$('#n12').textContent='Criando...';
+    try{const r=await fetch('/api/novo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+      const j=await r.json();if(!r.ok)throw new Error(j.erro||'falhou');
+      d.close();location.reload()}
+    catch(e){$('#n12').disabled=false;$('#n12').textContent='Criar';alert('Não consegui criar: '+e.message)}}
+}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-k],[data-t],[data-d],[data-c],[data-o]');if(!t)return;const D=t.dataset;
+  if(D.k){filtro=D.k;render()}
+  else if(D.t){const[f,n]=D.t.split('|'),x=M(base.find(b=>b.f===f));setA(f,x.a===+n?+n-1:+n)}
+  else if(D.d){const[f,n]=D.d.split('|'),x=M(base.find(b=>b.f===f));setA(f,(x.a||0)+ +n)}
+  else if(D.c)setS(D.c,'concluido');else if(D.o)open(D.o)});
+$('#q').oninput=render;$('#ord').onchange=render;
+$('#novo').onclick=()=>{if(!live){alert('O botão Novo anime precisa do modo ao vivo. Abra com Abrir_Anime_Hub.bat.');return}openNovo()};
+$('#rst').onclick=()=>{if(Object.keys(ov).length&&confirm('Descartar todas as alterações não exportadas?')){ov={};save();render()}};
+$('#exp').onclick=()=>{const lista=Object.keys(ov).map(f=>alt(f,M(base.find(b=>b.f===f))));
+  if(!lista.length){alert('Nenhuma alteração para exportar.');return}
+  const b=new Blob([JSON.stringify({gerado:new Date().toISOString(),alteracoes:lista},null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='progresso.json';a.click()};
+const tema=localStorage.getItem(TKEY)||'noite';document.documentElement.dataset.theme=tema;$('#tema').value=tema;
+$('#tema').onchange=e=>{document.documentElement.dataset.theme=e.target.value;try{localStorage.setItem(TKEY,e.target.value)}catch(_){}};
+render();
+$('#obs').href=obsUri(null);
+if(location.protocol.startsWith('http'))fetch('/api/ping').then(r=>r.json()).then(async j=>{live=!!j.ok;render();
+  if(live){let p=[];try{p=JSON.parse(localStorage.getItem(OKEY)||'[]')}catch(_){}
+    if(Array.isArray(p)&&p.length){try{const r=await fetch('/api/ordem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pastas:p})});
+      if(r.ok){localStorage.removeItem(OKEY);msg=''}else throw 0}catch(_){msg='A ordem da fila ainda não foi gravada no vault. Reinicie o Abrir_Anime_Hub.bat (talvez haja uma janela antiga aberta).';}render()}}
+}).catch(()=>{});
+</script>
+</body>
+</html>
