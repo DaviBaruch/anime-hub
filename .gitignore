@@ -1,0 +1,24 @@
+# Dados pessoais do vault — nunca vão para o repositório
+data/animes.js
+data/capas/
+data/servidor.pid
+Historico_Episodios.jsonl
+
+# Imagens de origem e ícones (derivados de obras com direitos autorais)
+icones/
+
+# Atalhos do Windows (contêm caminho absoluto do usuário)
+*.lnk
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Copia morta mantida apenas localmente (o script usado e o da raiz de Animes)
+atualizar_estatisticas.py
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
